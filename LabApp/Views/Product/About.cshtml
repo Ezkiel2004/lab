@@ -1,0 +1,25 @@
+@{
+    ViewData["Title"] = "About";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <h2 class="fw-bold mb-3">@ViewBag.PageTitle</h2>
+        <p class="lead text-muted">
+            This ASP.NET Core MVC web application was developed as a laboratory activity
+            demonstrating the Model-View-Controller architectural pattern.
+        </p>
+        <hr />
+        <h5>Technologies Used</h5>
+        <ul>
+            <li>.NET 8.0 SDK</li>
+            <li>ASP.NET Core MVC</li>
+            <li>Razor View Engine (.cshtml)</li>
+            <li>Bootstrap 5 (via CDN)</li>
+            <li>Visual Studio 2022</li>
+        </ul>
+        <a asp-controller="Product" asp-action="Index" class="btn btn-dark mt-2">
+            View Product Catalog &rarr;
+        </a>
+    </div>
+</div>

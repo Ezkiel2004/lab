@@ -1,0 +1,66 @@
+@model List<LabApp.Models.Product>
+
+@{
+    ViewData["Title"] = "Products";
+}
+
+<!-- Page Header -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold mb-1">@ViewBag.PageTitle</h2>
+        <p class="text-muted mb-0">
+            Showing <strong>@ViewBag.TotalItems</strong> items &nbsp;|&nbsp;
+            <code class="small">Route: @ViewBag.ActiveRoute</code>
+        </p>
+    </div>
+</div>
+
+<!-- Route Info Banner -->
+<div class="alert alert-info d-flex align-items-center mb-4" role="alert">
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="me-2" viewBox="0 0 16 16">
+        <path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/>
+    </svg>
+    <span>
+        This page is served via the <strong>custom route</strong>:
+        <code>pattern: "products/{action=Index}/{id?}"</code> defined in <code>Program.cs</code>.
+        URL: <strong>/products/index</strong> &rarr; <strong>ProductController.Index()</strong>
+    </span>
+</div>
+
+<!-- Product Cards Grid -->
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+    @foreach (var product in Model)
+    {
+        <div class="col">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <!-- Product badge for category -->
+                    <span class="badge bg-secondary mb-2">@product.Category</span>
+                    <h5 class="card-title">@product.Name</h5>
+                    <p class="card-text text-muted small">@product.Description</p>
+                </div>
+                <div class="card-footer d-flex justify-content-between align-items-center bg-white">
+                    <span class="fw-bold text-success fs-5">&#8369;@product.Price.ToString("N2")</span>
+                    <div class="text-end">
+                        <small class="text-muted">Stock: </small>
+                        @if (product.Stock <= 10)
+                        {
+                            <span class="badge bg-warning text-dark">@product.Stock left</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-success">@product.Stock</span>
+                        }
+                    </div>
+                </div>
+                <div class="card-footer bg-light">
+                    <!-- Links to /products/details/{id} via custom route -->
+                    <a asp-controller="Product" asp-action="Details" asp-route-id="@product.Id"
+                       class="btn btn-outline-primary btn-sm w-100">
+                        View Details
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
